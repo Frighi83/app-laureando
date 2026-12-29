@@ -132,3 +132,4 @@ input:focus,select:focus{outline:none;border-color:var(--indaco)}
 .tabella tr:nth-child(even) td{background:#FFFBF6}
 .fonti li{margin:6px 0;word-break:break-word}
 @media(max-width:600px){.tabella{font-size:14px}.tabella th,.tabella td{padding:8px}}
+.visite{font-weight:700;color:var(--indaco)}

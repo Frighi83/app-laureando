@@ -80,10 +80,22 @@
 
 </main>
 <footer class="piede"><div class="contenitore">
-<div>© 2026 Frighi Studio · <a href="../">Laureando</a> · <a href="https://frighi83.github.io/laureando/privacy.html">Privacy dell'app</a> · Questo sito non usa cookie</div>
+<div>© 2026 Frighi Studio · <a href="../">Laureando</a> · <a href="https://frighi83.github.io/laureando/privacy.html">Privacy dell'app</a> · Questo sito non usa cookie, solo statistiche anonime (GoatCounter)<span id="visite" class="visite" hidden></span></div>
 <div>Strumenti gratuiti: <a href="../calcolo-voto-laurea/">voto di laurea</a> · <a href="../media-ponderata/">media ponderata</a> · <a href="../con-quanto-mi-laureo/">con quanto mi laureo</a> · <a href="../checklist-consegna-tesi/">checklist della tesi</a></div>
 <div>Guide: <a href="../cfu/">cosa sono i CFU</a> · <a href="../pagine-tesi/">quante pagine deve avere la tesi</a> · <a href="../tesi-compilativa-o-sperimentale/">tesi compilativa o sperimentale</a> · <a href="mailto:meloni.pietro1983@gmail.com">Scrivici</a></div>
 </div></footer>
 
+<script data-goatcounter="https://laureando.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(function(){
+ var el=document.getElementById('visite'); if(!el||!window.fetch) return;
+ fetch('https://laureando.goatcounter.com/counter/TOTAL.json').then(function(r){return r.ok?r.json():null}).then(function(d){
+  if(!d||!d.count) return;
+  var n=parseInt(String(d.count).replace(/[^0-9]/g,''),10); if(!n) return;
+  el.textContent=' · '+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(n===1?' visita':' visite');
+  el.hidden=false;
+ }).catch(function(){});
+})();
+</script>
 </body>
 </html>
