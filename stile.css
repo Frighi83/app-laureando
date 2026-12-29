@@ -133,3 +133,22 @@ input:focus,select:focus{outline:none;border-color:var(--indaco)}
 .fonti li{margin:6px 0;word-break:break-word}
 @media(max-width:600px){.tabella{font-size:14px}.tabella th,.tabella td{padding:8px}}
 .visite{font-weight:700;color:var(--indaco)}
+/* menu del telefono */
+.menu-tel{display:none;position:relative}
+.menu-tel summary{list-style:none;cursor:pointer;width:44px;height:44px;border-radius:12px;background:#fff;border:2px solid var(--linea);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0}
+.menu-tel summary::-webkit-details-marker{display:none}
+.menu-tel summary::after{content:none}
+.menu-tel summary span{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--testo)}
+.menu-tel[open] summary{border-color:var(--indaco)}
+.menu-tel .tendina{position:absolute;right:0;top:54px;width:280px;max-width:calc(100vw - 24px);background:#fff;border-radius:18px;box-shadow:0 16px 40px rgba(30,31,59,.18);padding:10px;z-index:10}
+.menu-tel .tendina p{margin:8px 10px 4px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--grigio)}
+.menu-tel .tendina a{display:block;padding:11px 10px;border-radius:12px;color:var(--testo);text-decoration:none;font-weight:600;font-size:16px}
+.menu-tel .tendina a:hover,.menu-tel .tendina a:focus{background:var(--crema)}
+@media(max-width:760px){.menu-tel{display:block}.menu{gap:10px}}
+/* pulsanti rapidi nella home */
+.rapidi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px;max-width:540px}
+.rapidi a{background:#fff;border:2px solid var(--linea);border-radius:16px;padding:12px 14px;font-weight:700;color:var(--testo);text-decoration:none;font-size:15px;line-height:1.3}
+.rapidi a:hover{border-color:var(--indaco);color:var(--indaco)}
+.menu-tel{background:none;border-radius:0;padding:0;margin:0;box-shadow:none}
+.menu-tel[open] summary::after,.menu-tel summary::after{content:none;display:none}
+@media(max-width:420px){.marchio{font-size:19px;gap:8px}.marchio img{width:32px;height:32px}.menu .btn-piccolo{padding:9px 13px}.menu .btn-piccolo svg{display:none}.barra .contenitore{padding:0 14px}}
