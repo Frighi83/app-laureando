@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcolo voto di laurea: da quanto parti e quanto ti serve | Laureando</title>
+<meta name="description" content="Calcola gratis il voto di laurea di partenza dalla media ponderata (× 110 ÷ 30), con bonus lodi, in corso ed Erasmus e i punti della tesi che ti servono per il 110.">
+<link rel="canonical" href="https://frighi83.github.io/app-laureando/calcolo-voto-laurea/">
+<meta name="theme-color" content="#3B3FB6">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/icona-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../img/icona-192.png">
+<link rel="apple-touch-icon" href="../img/icona-180.png">
+<link rel="preload" href="../font/bricolage-800.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="../font/figtree-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../stile.css">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Laureando">
+<meta property="og:title" content="Calcolo voto di laurea: da quanto parti e quanto ti serve | Laureando">
+<meta property="og:description" content="Calcola gratis il voto di laurea di partenza dalla media ponderata (× 110 ÷ 30), con bonus lodi, in corso ed Erasmus e i punti della tesi che ti servono per il 110.">
+<meta property="og:url" content="https://frighi83.github.io/app-laureando/calcolo-voto-laurea/">
+<meta property="og:image" content="https://frighi83.github.io/app-laureando/img/anteprima-social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-play-app" content="app-id=it.pietromeloni.laureando">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Come si calcola il voto di laurea?", "acceptedAnswer": {"@type": "Answer", "text": "Nella maggior parte degli atenei si parte dalla media ponderata degli esami, la si moltiplica per 110 e la si divide per 30: è il voto di partenza (detto anche voto base). A questo si aggiungono gli eventuali bonus previsti dal regolamento (lodi, laurea in corso, Erasmus) e i punti che la commissione assegna per la tesi e la discussione."}}, {"@type": "Question", "name": "Quanti punti dà la tesi?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende dall'ateneo, dal corso e dal tipo di tesi: ogni regolamento fissa il suo massimo. In questo calcolatore il valore iniziale è 7, ma puoi cambiarlo con quello del tuo corso."}}, {"@type": "Question", "name": "Che media serve per laurearsi con 110?", "acceptedAnswer": {"@type": "Answer", "text": "Senza bonus e con 7 punti di tesi serve un voto di partenza di almeno 103, cioè una media ponderata di circa 28,1 (103 × 30 ÷ 110 = 28,09). Con bonus o con più punti di tesi basta una media più bassa: prova il calcolatore con le tue regole."}}, {"@type": "Question", "name": "Il voto di laurea si arrotonda?", "acceptedAnswer": {"@type": "Answer", "text": "Di solito sì, ma ogni ateneo ha le sue regole (per esempio arrotondamento al numero intero più vicino, oppure per eccesso da 0,5 in su). Il calcolatore mostra il valore esatto con i decimali: controlla nel regolamento del tuo corso come viene arrotondato."}}, {"@type": "Question", "name": "Quanto vale il 30 e lode nella media?", "acceptedAnswer": {"@type": "Answer", "text": "In molti atenei vale 30, in altri 31, 32 o 33. Alcuni regolamenti invece danno un bonus per ogni lode sul voto di laurea. Puoi impostare entrambe le cose: il valore della lode nella pagina della media ponderata e il bonus per lode qui sotto."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Laureando", "item": "https://frighi83.github.io/app-laureando/"}, {"@type": "ListItem", "position": 2, "name": "Calcolo del voto di laurea", "item": "https://frighi83.github.io/app-laureando/calcolo-voto-laurea/"}]}</script>
+</head>
+<body>
+<header class="barra"><div class="contenitore">
+<a class="marchio" href="../"><img src="../img/icona-64.png" alt="" width="36" height="36">Laureando</a>
+<nav class="menu" aria-label="Menu principale">
+<a class="facoltativo" href="../calcolo-voto-laurea/">Voto di laurea</a>
+<a class="facoltativo" href="../media-ponderata/">Media ponderata</a>
+<a class="facoltativo" href="../checklist-consegna-tesi/">Checklist tesi</a>
+<a class="btn btn-play btn-piccolo" href="https://play.google.com/store/apps/details?id=it.pietromeloni.laureando&amp;referrer=utm_source%3Dsito-vetrina%26utm_medium%3Dmenu" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .7.8 1.1 1.4.8l15.8-9.2c.6-.4.6-1.2 0-1.6L5.4 2c-.6-.3-1.4.1-1.4.8z"/></svg>Scarica</a>
+</nav></div></header>
+<main>
+
+<div class="pagina"><div class="contenitore stretto">
+<nav class="briciole"><a href="../">Laureando</a> › Calcolo del voto di laurea</nav>
+<h1>Calcolo del voto di laurea</h1>
+<p>Scopri da che voto parti, quanti punti ti servono dalla tesi per arrivare al 110 e qual è il massimo che puoi raggiungere. È lo stesso calcolo che fa l'app Laureando.</p>
+
+<div class="calcolatore" id="calc">
+<div class="campi">
+<div><label for="media">Media ponderata <small>(in trentesimi)</small></label><input id="media" type="text" inputmode="decimal" min="18" max="33" step="0.01" value="27"></div>
+<div><label for="obiettivo">Voto che vuoi raggiungere</label><input id="obiettivo" type="text" inputmode="decimal" min="66" max="110" step="1" value="110"></div>
+<div><label for="tesi">Punti massimi della tesi</label><input id="tesi" type="text" inputmode="decimal" min="0" max="20" step="0.5" value="7"></div>
+</div>
+<details style="box-shadow:none;background:#FFF6EC;margin-top:16px"><summary>Regole del tuo ateneo (bonus)</summary>
+<div class="campi" style="margin-top:14px">
+<div><label for="lodi">Numero di lodi</label><input id="lodi" type="text" inputmode="numeric" min="0" max="40" step="1" value="0"></div>
+<div><label for="bonusLode">Punti per ogni lode</label><input id="bonusLode" type="text" inputmode="decimal" min="0" max="5" step="0.1" value="0"></div>
+<div><label for="tettoLodi">Massimo bonus lodi <small>(0 = nessuno)</small></label><input id="tettoLodi" type="text" inputmode="decimal" min="0" max="10" step="0.5" value="0"></div>
+<div><label for="inCorso">Bonus laurea in corso</label><input id="inCorso" type="text" inputmode="decimal" min="0" max="10" step="0.5" value="0"></div>
+<div><label for="erasmus">Bonus Erasmus / estero</label><input id="erasmus" type="text" inputmode="decimal" min="0" max="10" step="0.5" value="0"></div>
+</div></details>
+<div class="risultato" aria-live="polite">
+<p style="margin:0">Con queste regole parti da</p>
+<div class="numero"><span id="rPartenza">99</span> <small>/ 110</small></div>
+<div class="riga"><span>Media × 110 ÷ 30</span><span id="rBase">99</span></div>
+<div class="riga"><span>Bonus</span><span id="rBonus">+0</span></div>
+<div class="riga"><span>Massimo con la tesi</span><span id="rMax">106</span></div>
+</div>
+<div class="consiglio" id="rConsiglio"></div>
+</div>
+
+<div class="testo-guida">
+<h2>La formula</h2>
+<div class="formula">Voto di partenza = media ponderata × 110 ÷ 30 + bonus</div>
+<p>Poi la commissione aggiunge i punti per la tesi e la discussione, fino al massimo previsto dal tuo corso.</p>
+<h2>Un esempio</h2>
+<p>Con una media ponderata di 27: 27 × 110 ÷ 30 = <strong>99</strong>. Se il tuo ateneo dà 1 punto per la laurea in corso parti da 100; con 7 punti di tesi puoi arrivare al massimo a 107.</p>
+<h2>Attenzione alle regole del tuo ateneo</h2>
+<ul>
+<li>Il valore del 30 e lode nella media (30, 31, 32 o 33)</li>
+<li>Eventuali voti peggiori esclusi dalla media</li>
+<li>I bonus: lodi, laurea in corso, Erasmus o altri periodi all'estero</li>
+<li>I punti massimi per la tesi e come viene arrotondato il voto finale</li>
+</ul>
+<p>Le trovi nel regolamento didattico del tuo corso di laurea o sul sito della segreteria. Questo calcolatore dà una stima: il voto ufficiale lo stabilisce la commissione.</p>
+</div>
+
+<div class="box-app nascosto-stampa"><img src="../img/schermata-voto.webp" alt="Schermata dell'app Laureando" width="150" height="333">
+<div><h2>Il calcolo sempre aggiornato, con i tuoi esami</h2><p>Con Laureando la media e il voto di partenza si aggiornano da soli a ogni esame. Il simulatore ti dice quanto cambia se prendi 28 o 30 al prossimo appello, e quale media ti serve per il 110.</p><a class="btn btn-play" href="https://play.google.com/store/apps/details?id=it.pietromeloni.laureando&amp;referrer=utm_source%3Dsito-vetrina%26utm_medium%3Dvoto-laurea" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .7.8 1.1 1.4.8l15.8-9.2c.6-.4.6-1.2 0-1.6L5.4 2c-.6-.3-1.4.1-1.4.8z"/></svg>Scarica gratis su Google Play</a></div></div>
+
+<h2>Domande frequenti</h2>
+<details><summary>Come si calcola il voto di laurea?</summary><p>Nella maggior parte degli atenei si parte dalla media ponderata degli esami, la si moltiplica per 110 e la si divide per 30: è il voto di partenza (detto anche voto base). A questo si aggiungono gli eventuali bonus previsti dal regolamento (lodi, laurea in corso, Erasmus) e i punti che la commissione assegna per la tesi e la discussione.</p></details><details><summary>Quanti punti dà la tesi?</summary><p>Dipende dall'ateneo, dal corso e dal tipo di tesi: ogni regolamento fissa il suo massimo. In questo calcolatore il valore iniziale è 7, ma puoi cambiarlo con quello del tuo corso.</p></details><details><summary>Che media serve per laurearsi con 110?</summary><p>Senza bonus e con 7 punti di tesi serve un voto di partenza di almeno 103, cioè una media ponderata di circa 28,1 (103 × 30 ÷ 110 = 28,09). Con bonus o con più punti di tesi basta una media più bassa: prova il calcolatore con le tue regole.</p></details><details><summary>Il voto di laurea si arrotonda?</summary><p>Di solito sì, ma ogni ateneo ha le sue regole (per esempio arrotondamento al numero intero più vicino, oppure per eccesso da 0,5 in su). Il calcolatore mostra il valore esatto con i decimali: controlla nel regolamento del tuo corso come viene arrotondato.</p></details><details><summary>Quanto vale il 30 e lode nella media?</summary><p>In molti atenei vale 30, in altri 31, 32 o 33. Alcuni regolamenti invece danno un bonus per ogni lode sul voto di laurea. Puoi impostare entrambe le cose: il valore della lode nella pagina della media ponderata e il bonus per lode qui sotto.</p></details>
+</div></div>
+
+</main>
+<footer class="piede"><div class="contenitore">
+<div>© 2026 Frighi Studio · <a href="../">Laureando</a> · <a href="https://frighi83.github.io/laureando/privacy.html">Privacy dell'app</a> · Questo sito non usa cookie</div>
+<div>Strumenti gratuiti: <a href="../calcolo-voto-laurea/">voto di laurea</a> · <a href="../media-ponderata/">media ponderata</a> · <a href="../checklist-consegna-tesi/">checklist della tesi</a> · <a href="mailto:meloni.pietro1983@gmail.com">Scrivici</a></div>
+</div></footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const n=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return isNaN(v)?0:v};
+const f=x=>x.toLocaleString('it-IT',{maximumFractionDigits:2});
+function calcola(){
+  const media=n('media'), obiettivo=n('obiettivo')||110, tesi=n('tesi');
+  let bLodi=n('lodi')*n('bonusLode'); const tetto=n('tettoLodi'); if(tetto>0) bLodi=Math.min(bLodi,tetto);
+  const bonus=bLodi+n('inCorso')+n('erasmus');
+  const base=media*110/30, partenza=base+bonus, massimo=partenza+tesi;
+  $('rBase').textContent=f(base); $('rBonus').textContent='+'+f(bonus);
+  $('rPartenza').textContent=f(partenza); $('rMax').textContent=f(massimo);
+  const servono=Math.max(0,obiettivo-partenza);
+  let c;
+  if(media<18||media>33) c='Inserisci una media tra 18 e 33.';
+  else if(servono===0) c='🎉 Parti già da '+f(partenza)+': il '+f(obiettivo)+' è raggiunto anche senza punti della tesi.';
+  else if(servono<=tesi) c='Per arrivare a '+f(obiettivo)+' ti servono '+f(servono)+' punti dalla tesi (su '+f(tesi)+' possibili).';
+  else { const mediaServe=(obiettivo-tesi-bonus)*30/110;
+    c='Per arrivare a '+f(obiettivo)+' ti servirebbero '+f(servono)+' punti dalla tesi, più del massimo ('+f(tesi)+'). Con queste regole ti serve una media di almeno '+f(mediaServe)+'.'; }
+  $('rConsiglio').textContent=c;
+}
+document.querySelectorAll('#calc input').forEach(i=>i.addEventListener('input',calcola));
+calcola();
+})();
+</script>
+</body>
+</html>

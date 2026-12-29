@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcolo media ponderata universitaria con CFU e lode | Laureando</title>
+<meta name="description" content="Calcola gratis la media ponderata degli esami universitari con voti, CFU e lode: media aritmetica, base di laurea in 110 e media che ti serve negli esami che mancano.">
+<link rel="canonical" href="https://frighi83.github.io/app-laureando/media-ponderata/">
+<meta name="theme-color" content="#3B3FB6">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/icona-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../img/icona-192.png">
+<link rel="apple-touch-icon" href="../img/icona-180.png">
+<link rel="preload" href="../font/bricolage-800.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="../font/figtree-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../stile.css">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Laureando">
+<meta property="og:title" content="Calcolo media ponderata universitaria con CFU e lode | Laureando">
+<meta property="og:description" content="Calcola gratis la media ponderata degli esami universitari con voti, CFU e lode: media aritmetica, base di laurea in 110 e media che ti serve negli esami che mancano.">
+<meta property="og:url" content="https://frighi83.github.io/app-laureando/media-ponderata/">
+<meta property="og:image" content="https://frighi83.github.io/app-laureando/img/anteprima-social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-play-app" content="app-id=it.pietromeloni.laureando">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Che differenza c'è tra media ponderata e media aritmetica?", "acceptedAnswer": {"@type": "Answer", "text": "La media aritmetica somma i voti e divide per il numero di esami: ogni esame pesa uguale. La media ponderata invece moltiplica ogni voto per i suoi CFU: un esame da 12 CFU pesa il doppio di uno da 6. Per il voto di laurea quasi tutti gli atenei usano la media ponderata."}}, {"@type": "Question", "name": "Gli esami con idoneità contano nella media?", "acceptedAnswer": {"@type": "Answer", "text": "No. Gli esami superati con idoneità (o «approvato») non hanno un voto e non entrano nella media, anche se i loro CFU contano per la laurea."}}, {"@type": "Question", "name": "Come si calcola la media che mi serve per il 110?", "acceptedAnswer": {"@type": "Answer", "text": "Inserisci gli esami già fatti, poi i CFU degli esami che ti mancano e il voto di partenza che vuoi raggiungere: il calcolatore ti dice che media ti serve negli esami rimasti (senza contare eventuali bonus)."}}, {"@type": "Question", "name": "I miei dati vengono salvati?", "acceptedAnswer": {"@type": "Answer", "text": "Gli esami restano solo nel tuo browser, su questo dispositivo, così li ritrovi se torni sulla pagina. Non vengono inviati a nessuno."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Laureando", "item": "https://frighi83.github.io/app-laureando/"}, {"@type": "ListItem", "position": 2, "name": "Media ponderata", "item": "https://frighi83.github.io/app-laureando/media-ponderata/"}]}</script>
+</head>
+<body>
+<header class="barra"><div class="contenitore">
+<a class="marchio" href="../"><img src="../img/icona-64.png" alt="" width="36" height="36">Laureando</a>
+<nav class="menu" aria-label="Menu principale">
+<a class="facoltativo" href="../calcolo-voto-laurea/">Voto di laurea</a>
+<a class="facoltativo" href="../media-ponderata/">Media ponderata</a>
+<a class="facoltativo" href="../checklist-consegna-tesi/">Checklist tesi</a>
+<a class="btn btn-play btn-piccolo" href="https://play.google.com/store/apps/details?id=it.pietromeloni.laureando&amp;referrer=utm_source%3Dsito-vetrina%26utm_medium%3Dmenu" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .7.8 1.1 1.4.8l15.8-9.2c.6-.4.6-1.2 0-1.6L5.4 2c-.6-.3-1.4.1-1.4.8z"/></svg>Scarica</a>
+</nav></div></header>
+<main>
+
+<div class="pagina"><div class="contenitore stretto">
+<nav class="briciole"><a href="../">Laureando</a> › Media ponderata</nav>
+<h1>Calcolo della media ponderata universitaria</h1>
+<p>Inserisci voti e CFU dei tuoi esami: trovi subito la media ponderata, la media aritmetica, la base di laurea in centodecimi e la media che ti serve negli esami che mancano.</p>
+
+<div class="calcolatore">
+<table class="esami"><thead><tr><th>Esame <small style="font-weight:400">(facoltativo)</small></th><th style="width:90px">Voto</th><th style="width:80px">CFU</th><th style="width:52px">Lode</th><th style="width:36px"></th></tr></thead>
+<tbody id="righe"></tbody></table>
+<div class="azioni-calcolo"><button class="btn btn-chiaro btn-piccolo" id="aggiungi" type="button">+ Aggiungi esame</button><button class="btn btn-chiaro btn-piccolo" id="svuota" type="button" style="border-color:#5B5E7A;color:#5B5E7A">Svuota</button></div>
+<div class="campi" style="margin-top:18px">
+<div><label for="valLode">Quanto vale il 30 e lode</label><select id="valLode"><option>30</option><option>31</option><option>32</option><option>33</option></select></div>
+<div><label for="esclusi">Voti peggiori esclusi</label><select id="esclusi"><option value="0">Nessuno</option><option>1</option><option>2</option><option>3</option></select></div>
+</div>
+<div class="risultato" aria-live="polite">
+<p style="margin:0">Media ponderata</p>
+<div class="numero" id="mP">–</div>
+<div class="riga"><span>Media aritmetica</span><span id="mA">–</span></div>
+<div class="riga"><span>Base di laurea (× 110 ÷ 30)</span><span id="mB">–</span></div>
+<div class="riga"><span>Esami in media · CFU</span><span id="mC">–</span></div>
+</div>
+<p id="mEsclusi" style="color:#5B5E7A;font-size:15px;margin-top:10px"></p>
+
+<h3 style="margin-top:26px">Che media ti serve negli esami che mancano?</h3>
+<div class="campi">
+<div><label for="cfuRestanti">CFU degli esami che mancano <small>(con voto)</small></label><input id="cfuRestanti" type="text" inputmode="numeric" min="0" max="300" step="1" value="60"></div>
+<div><label for="obPartenza">Voto di partenza che vuoi</label><input id="obPartenza" type="text" inputmode="decimal" min="66" max="110" step="1" value="103"></div>
+</div>
+<div class="consiglio" id="mServe">Inserisci almeno un esame.</div>
+</div>
+
+<div class="testo-guida">
+<h2>Come si calcola la media ponderata</h2>
+<div class="formula">Media ponderata = somma di (voto × CFU) ÷ somma dei CFU</div>
+<p>Esempio: 30 in un esame da 12 CFU e 24 in un esame da 6 CFU. (30 × 12 + 24 × 6) ÷ 18 = 504 ÷ 18 = <strong>28</strong>. La media aritmetica sarebbe 27: l'esame più pesante conta di più.</p>
+<h2>Dalla media al voto di laurea</h2>
+<p>Moltiplica la media ponderata per 110 e dividi per 30: con 28 ottieni 102,67. È il voto di partenza su cui la commissione aggiunge i punti della tesi. Calcolalo con i bonus del tuo ateneo nel <a href="../calcolo-voto-laurea/">calcolatore del voto di laurea</a>.</p>
+</div>
+
+<div class="box-app nascosto-stampa"><img src="../img/schermata-libretto.webp" alt="Schermata dell'app Laureando" width="150" height="333">
+<div><h2>Il tuo libretto, sempre con te</h2><p>In Laureando importi il piano di studi in un minuto e la media si aggiorna da sola a ogni esame. Vedi il grafico dei voti, i CFU che mancano e il voto di partenza con le regole del tuo ateneo.</p><a class="btn btn-play" href="https://play.google.com/store/apps/details?id=it.pietromeloni.laureando&amp;referrer=utm_source%3Dsito-vetrina%26utm_medium%3Dmedia-ponderata" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .7.8 1.1 1.4.8l15.8-9.2c.6-.4.6-1.2 0-1.6L5.4 2c-.6-.3-1.4.1-1.4.8z"/></svg>Scarica gratis su Google Play</a></div></div>
+
+<h2>Domande frequenti</h2>
+<details><summary>Che differenza c'è tra media ponderata e media aritmetica?</summary><p>La media aritmetica somma i voti e divide per il numero di esami: ogni esame pesa uguale. La media ponderata invece moltiplica ogni voto per i suoi CFU: un esame da 12 CFU pesa il doppio di uno da 6. Per il voto di laurea quasi tutti gli atenei usano la media ponderata.</p></details><details><summary>Gli esami con idoneità contano nella media?</summary><p>No. Gli esami superati con idoneità (o «approvato») non hanno un voto e non entrano nella media, anche se i loro CFU contano per la laurea.</p></details><details><summary>Come si calcola la media che mi serve per il 110?</summary><p>Inserisci gli esami già fatti, poi i CFU degli esami che ti mancano e il voto di partenza che vuoi raggiungere: il calcolatore ti dice che media ti serve negli esami rimasti (senza contare eventuali bonus).</p></details><details><summary>I miei dati vengono salvati?</summary><p>Gli esami restano solo nel tuo browser, su questo dispositivo, così li ritrovi se torni sulla pagina. Non vengono inviati a nessuno.</p></details>
+</div></div>
+
+</main>
+<footer class="piede"><div class="contenitore">
+<div>© 2026 Frighi Studio · <a href="../">Laureando</a> · <a href="https://frighi83.github.io/laureando/privacy.html">Privacy dell'app</a> · Questo sito non usa cookie</div>
+<div>Strumenti gratuiti: <a href="../calcolo-voto-laurea/">voto di laurea</a> · <a href="../media-ponderata/">media ponderata</a> · <a href="../checklist-consegna-tesi/">checklist della tesi</a> · <a href="mailto:meloni.pietro1983@gmail.com">Scrivici</a></div>
+</div></footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id), corpo=$('righe'), CH='laureando_media_v1';
+const f=x=>x.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isNaN(x)?null:x};
+function riga(e){e=e||{};const tr=document.createElement('tr');
+ tr.innerHTML='<td><input type="text" aria-label="Nome esame" placeholder="Nome esame (facoltativo)"></td><td><input type="text" aria-label="Voto" inputmode="numeric" placeholder="Voto"></td><td><input type="text" aria-label="CFU" inputmode="numeric" placeholder="CFU"></td><td class="lode"><label class="et-lode"><input type="checkbox" aria-label="Lode"><span>Lode</span></label></td><td><button class="togli" type="button" aria-label="Togli esame">×</button></td>';
+ const i=tr.querySelectorAll('input'); i[0].value=e.n||''; i[1].value=e.v||''; i[2].value=e.c||''; i[3].checked=!!e.l;
+ tr.querySelector('.togli').onclick=()=>{tr.remove(); if(!corpo.children.length) riga(); calcola();};
+ corpo.appendChild(tr); return tr;}
+function leggi(){return [...corpo.children].map(tr=>{const i=tr.querySelectorAll('input');return {n:i[0].value,v:i[1].value,c:i[2].value,l:i[3].checked}})}
+function calcola(){
+ const dati=leggi(); try{localStorage.setItem(CH,JSON.stringify(dati));localStorage.setItem(CH+'_impost',JSON.stringify({vl:$('valLode').value,ex:$('esclusi').value,cr:$('cfuRestanti').value,ob:$('obPartenza').value}))}catch(e){}
+ const vl=+$('valLode').value, ex=+$('esclusi').value;
+ let es=dati.map((e,k)=>{const v=num(e.v),c=num(e.c);if(v===null||c===null||v<18||v>30||c<=0)return null;
+   return {k,n:e.n||('Esame '+(k+1)),val:(e.l&&v>=30)?vl:v,c}}).filter(Boolean);
+ let escl=[];
+ if(ex>0&&es.length>ex){const o=[...es].sort((a,b)=>a.val-b.val||b.c-a.c);escl=o.slice(0,ex);es=es.filter(e=>!escl.includes(e));}
+ const cfu=es.reduce((s,e)=>s+e.c,0), somma=es.reduce((s,e)=>s+e.val*e.c,0);
+ if(!cfu){$('mP').textContent='–';$('mA').textContent='–';$('mB').textContent='–';$('mC').textContent='–';$('mEsclusi').textContent='';$('mServe').textContent='Inserisci almeno un esame con voto e CFU.';return;}
+ const mp=somma/cfu, ma=es.reduce((s,e)=>s+e.val,0)/es.length;
+ $('mP').textContent=f(mp); $('mA').textContent=f(ma); $('mB').textContent=f(mp*110/30); $('mC').textContent=es.length+' · '+cfu;
+ $('mEsclusi').textContent=escl.length?('Esclusi dalla media: '+escl.map(e=>e.n+' ('+(e.val>30?'30 e lode':e.val)+')').join(', ')):'';
+ const cr=num($('cfuRestanti').value)||0, ob=num($('obPartenza').value)||0;
+ if(cr<=0){$('mServe').textContent='Con i voti attuali parti da '+f(mp*110/30)+'.';return;}
+ const serve=(ob*30/110*(cfu+cr)-somma)/cr;
+ let t;
+ if(serve>vl) t='Con '+cr+' CFU rimasti non basta nemmeno la media massima per partire da '+ob+': servirebbe '+f(serve)+'.';
+ else if(serve<18) t='Ci sei già: anche con 18 in tutti gli esami che mancano partiresti da almeno '+ob+'.';
+ else t='Negli esami che mancano ti serve una media di '+f(serve)+' per partire da '+ob+' (senza bonus).';
+ $('mServe').textContent=t;
+}
+let salvati=[];try{salvati=JSON.parse(localStorage.getItem(CH)||'[]')}catch(e){}
+if(!Array.isArray(salvati)||!salvati.length) salvati=[{n:'Analisi 1',v:30,c:12},{n:'Fisica',v:24,c:6},{},{}];
+salvati.forEach(riga);
+try{const im=JSON.parse(localStorage.getItem(CH+'_impost')||'null');if(im){$('valLode').value=im.vl||'30';$('esclusi').value=im.ex||'0';if(im.cr!=null)$('cfuRestanti').value=im.cr;if(im.ob!=null)$('obPartenza').value=im.ob;}}catch(e){}
+corpo.addEventListener('input',calcola); corpo.addEventListener('change',calcola);
+['valLode','esclusi','cfuRestanti','obPartenza'].forEach(id=>$(id).addEventListener('input',calcola));
+$('aggiungi').onclick=()=>{riga().querySelector('input').focus();};
+$('svuota').onclick=()=>{corpo.innerHTML='';$('valLode').value='30';$('esclusi').value='0';riga();riga();riga();calcola();};
+calcola();
+})();
+</script>
+</body>
+</html>

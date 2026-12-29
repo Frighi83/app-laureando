@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laureando – App per tesi, libretto universitario e voto di laurea</title>
+<meta name="description" content="Laureando è l'app gratuita per studenti universitari: libretto, media ponderata, voto di laurea di partenza e tesi organizzata. Senza account, anche offline.">
+<link rel="canonical" href="https://frighi83.github.io/app-laureando/">
+<meta name="theme-color" content="#3B3FB6">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icona-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icona-192.png">
+<link rel="apple-touch-icon" href="img/icona-180.png">
+<link rel="preload" href="font/bricolage-800.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="font/figtree-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="stile.css">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Laureando">
+<meta property="og:title" content="Laureando – App per tesi, libretto universitario e voto di laurea">
+<meta property="og:description" content="Laureando è l'app gratuita per studenti universitari: libretto, media ponderata, voto di laurea di partenza e tesi organizzata. Senza account, anche offline.">
+<meta property="og:url" content="https://frighi83.github.io/app-laureando/">
+<meta property="og:image" content="https://frighi83.github.io/app-laureando/img/anteprima-social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-play-app" content="app-id=it.pietromeloni.laureando">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Laureando: Tesi e Libretto", "operatingSystem": "Android 7.0 o successivo", "applicationCategory": "EducationalApplication", "inLanguage": ["it", "en"], "description": "App gratuita per studenti universitari: libretto, media ponderata, voto di laurea di partenza e organizzazione della tesi. Funziona offline e senza account.", "url": "https://frighi83.github.io/app-laureando/", "downloadUrl": "https://play.google.com/store/apps/details?id=it.pietromeloni.laureando", "installUrl": "https://play.google.com/store/apps/details?id=it.pietromeloni.laureando", "image": "https://frighi83.github.io/app-laureando/img/icona-512.png", "screenshot": ["https://frighi83.github.io/app-laureando/img/schermata-voto.webp", "https://frighi83.github.io/app-laureando/img/schermata-tesi.webp", "https://frighi83.github.io/app-laureando/img/schermata-libretto.webp"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Organization", "name": "Frighi Studio", "url": "https://frighi83.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Laureando è gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Sì, è gratuita. Ci sono solo piccoli banner discreti in fondo ad alcune schermate: mai pubblicità a tutto schermo."}}, {"@type": "Question", "name": "Serve creare un account?", "acceptedAnswer": {"@type": "Answer", "text": "No. Apri l'app e la usi subito. I tuoi esami, la tua tesi e i tuoi appunti restano sul telefono; puoi fare una copia di sicurezza su file o su Google Drive."}}, {"@type": "Question", "name": "Funziona anche senza internet?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. Libretto, media, voto di laurea, tesi, orario e timer funzionano offline. Internet serve solo per importare il piano di studi dal sito dell'università e per le copie su Google Drive."}}, {"@type": "Question", "name": "Funziona con la mia università?", "acceptedAnswer": {"@type": "Answer", "text": "Laureando segue il sistema italiano (voti in trentesimi, lode, CFU, voto di laurea in centodecimi) e vale per qualsiasi corso. Per importare il piano di studi conosce già 92 atenei italiani, compresi i telematici come eCampus e Pegaso; puoi anche copiare il testo da un PDF o da uno screenshot. Le regole del voto (valore della lode, bonus, voti esclusi, punti della tesi) le imposti come quelle del tuo ateneo."}}, {"@type": "Question", "name": "Laureando scrive la tesi al posto mio?", "acceptedAnswer": {"@type": "Answer", "text": "No, e non lo farà mai: in Italia far scrivere la tesi a qualcun altro è vietato dalla legge. Laureando ti aiuta a organizzarti: capitoli, piano di lavoro a tappe, fonti con citazioni pronte, incontri con il relatore e prove della discussione. La tesi la scrivi tu."}}, {"@type": "Question", "name": "C'è anche per iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Per ora Laureando è disponibile solo per Android (dalla versione 7.0) su Google Play. Gli strumenti di questo sito invece funzionano su qualsiasi telefono e computer."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Laureando", "url": "https://frighi83.github.io/app-laureando/", "inLanguage": "it"}</script>
+</head>
+<body>
+<header class="barra"><div class="contenitore">
+<a class="marchio" href="./"><img src="img/icona-64.png" alt="" width="36" height="36">Laureando</a>
+<nav class="menu" aria-label="Menu principale">
+<a class="facoltativo" href="calcolo-voto-laurea/">Voto di laurea</a>
+<a class="facoltativo" href="media-ponderata/">Media ponderata</a>
+<a class="facoltativo" href="checklist-consegna-tesi/">Checklist tesi</a>
+<a class="btn btn-play btn-piccolo" href="https://play.google.com/store/apps/details?id=it.pietromeloni.laureando&amp;referrer=utm_source%3Dsito-vetrina%26utm_medium%3Dmenu" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .7.8 1.1 1.4.8l15.8-9.2c.6-.4.6-1.2 0-1.6L5.4 2c-.6-.3-1.4.1-1.4.8z"/></svg>Scarica</a>
+</nav></div></header>
+<main>
+
+<section class="hero"><div class="contenitore">
+<div>
+<h1>Laureando: la tua <span class="evidenza">laurea</span>, tutta in un'app</h1>
+<p class="sottotitolo">Libretto universitario, media ponderata, voto di laurea di partenza e tutta la tesi, dal primo capitolo alla discussione. Gratis, senza account e anche offline.</p>
+<a class="btn btn-play" href="https://play.google.com/store/apps/details?id=it.pietromeloni.laureando&amp;referrer=utm_source%3Dsito-vetrina%26utm_medium%3Dhome-alto" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .7.8 1.1 1.4.8l15.8-9.2c.6-.4.6-1.2 0-1.6L5.4 2c-.6-.3-1.4.1-1.4.8z"/></svg>Scarica gratis su Google Play</a>
+<div class="dettagli"><span>Gratis</span><span>Niente account</span><span>Funziona offline</span><span>92 atenei italiani</span></div>
+</div>
+<div class="telefoni" aria-hidden="true">
+<div class="telefono t1"><img src="img/schermata-libretto.webp" alt="" width="360" height="800"></div>
+<div class="telefono t2"><img src="img/schermata-voto.webp" alt="" width="360" height="800"></div>
+<div class="telefono t3"><img src="img/schermata-tesi.webp" alt="" width="360" height="800"></div>
+</div>
+</div></section>
+
+<section><div class="contenitore">
+<div class="intro-sezione"><h2>Cosa fa Laureando</h2><p>Tutto quello che ti serve dal primo esame alla discussione, in un posto solo.</p></div>
+<div class="griglia">
+<div class="scheda"><div class="icona-tema">📒</div><h3>Libretto universitario</h3><ul>
+<li>Importi il piano di studi in un minuto: dal sito dell'università, da PDF, da screenshot o copiando il testo</li>
+<li>Esami con voto, lode, CFU, idoneità e anno</li>
+<li>Media ponderata e aritmetica, grafico dei voti, CFU che mancano</li></ul></div>
+<div class="scheda"><div class="icona-tema">🎓</div><h3>Voto di laurea</h3><ul>
+<li>Voto di partenza in centodecimi con le regole del tuo ateneo</li>
+<li>Lode, bonus in corso ed Erasmus, voti peggiori esclusi</li>
+<li>Simulatore: «e se prendessi 28 a Statistica?» e la media che ti serve per il 110</li></ul></div>
+<div class="scheda"><div class="icona-tema">📝</div><h3>Tesi di laurea</h3><ul>
+<li>Capitoli con stato e pagine scritte</li>
+<li>Piano di lavoro a tappe calcolato all'indietro dalla discussione</li>
+<li>Fonti con citazioni pronte in APA, Chicago e MLA</li>
+<li>Incontri con il relatore, lista di controllo e prove della discussione</li></ul></div>
+<div class="scheda"><div class="icona-tema">⏰</div><h3>Appelli, orario e tasse</h3><ul>
+<li>Appelli con conto alla rovescia e promemoria</li>
+<li>Orario delle lezioni da condividere con i colleghi</li>
+<li>Scadenze delle tasse con avviso prima della mora</li>
+<li>Timer di studio e widget per la schermata Home</li></ul></div>
+</div></div></section>
+
+<section><div class="contenitore">
+<div class="intro-sezione"><h2>Strumenti gratuiti, subito</h2><p>Provali qui, senza scaricare niente. Nell'app li trovi completi e collegati ai tuoi esami.</p></div>
+<div class="griglia strumenti">
+<a class="scheda" href="calcolo-voto-laurea/"><div class="icona-tema">🧮</div><h3>Calcolo del voto di laurea</h3><p>Da quanto parti, quanti punti ti servono dalla tesi e qual è il massimo che puoi raggiungere.</p><span class="vai">Calcola →</span></a>
+<a class="scheda" href="media-ponderata/"><div class="icona-tema">📊</div><h3>Media ponderata</h3><p>Inserisci voti e CFU: media ponderata, aritmetica, base in 110 e media che ti serve negli esami che mancano.</p><span class="vai">Calcola →</span></a>
+<a class="scheda" href="checklist-consegna-tesi/"><div class="icona-tema">✅</div><h3>Checklist per la consegna della tesi</h3><p>Le cose da fare prima della laurea, da spuntare una a una: domanda, AlmaLaurea, PDF, relatore, discussione.</p><span class="vai">Apri la checklist →</span></a>
+</div></div></section>
+
+<section><div class="contenitore">
+<div class="intro-sezione"><h2>Come si presenta</h2></div>
+<div class="galleria">
+<figure><img src="img/schermata-percorso.webp" alt="Laureando: il percorso verso la laurea" width="360" height="800"><figcaption>Il tuo percorso</figcaption></figure>
+<figure><img src="img/schermata-libretto.webp" alt="Laureando: libretto universitario con media" width="360" height="800"><figcaption>Libretto e media</figcaption></figure>
+<figure><img src="img/schermata-voto.webp" alt="Laureando: calcolo del voto di laurea di partenza" width="360" height="800"><figcaption>Voto di laurea</figcaption></figure>
+<figure><img src="img/schermata-importa.webp" alt="Laureando: importazione del piano di studi" width="360" height="800"><figcaption>Importa il piano di studi</figcaption></figure>
+<figure><img src="img/schermata-tesi.webp" alt="Laureando: panoramica della tesi" width="360" height="800"><figcaption>La tua tesi</figcaption></figure>
+<figure><img src="img/schermata-fonti.webp" alt="Laureando: fonti e citazioni della tesi" width="360" height="800"><figcaption>Fonti e citazioni</figcaption></figure>
+<figure><img src="img/schermata-relatore.webp" alt="Laureando: incontri con il relatore" width="360" height="800"><figcaption>Incontri con il relatore</figcaption></figure>
+<figure><img src="img/schermata-orario.webp" alt="Laureando: orario delle lezioni" width="360" height="800"><figcaption>Orario delle lezioni</figcaption></figure>
+<figure><img src="img/schermata-tasse.webp" alt="Laureando: scadenze delle tasse universitarie" width="360" height="800"><figcaption>Tasse e scadenze</figcaption></figure>
+</div></div></section>
+
+<section><div class="contenitore stretto">
+<h2>Domande frequenti</h2>
+<details><summary>Laureando è gratis?</summary><p>Sì, è gratuita. Ci sono solo piccoli banner discreti in fondo ad alcune schermate: mai pubblicità a tutto schermo.</p></details><details><summary>Serve creare un account?</summary><p>No. Apri l'app e la usi subito. I tuoi esami, la tua tesi e i tuoi appunti restano sul telefono; puoi fare una copia di sicurezza su file o su Google Drive.</p></details><details><summary>Funziona anche senza internet?</summary><p>Sì. Libretto, media, voto di laurea, tesi, orario e timer funzionano offline. Internet serve solo per importare il piano di studi dal sito dell'università e per le copie su Google Drive.</p></details><details><summary>Funziona con la mia università?</summary><p>Laureando segue il sistema italiano (voti in trentesimi, lode, CFU, voto di laurea in centodecimi) e vale per qualsiasi corso. Per importare il piano di studi conosce già 92 atenei italiani, compresi i telematici come eCampus e Pegaso; puoi anche copiare il testo da un PDF o da uno screenshot. Le regole del voto (valore della lode, bonus, voti esclusi, punti della tesi) le imposti come quelle del tuo ateneo.</p></details><details><summary>Laureando scrive la tesi al posto mio?</summary><p>No, e non lo farà mai: in Italia far scrivere la tesi a qualcun altro è vietato dalla legge. Laureando ti aiuta a organizzarti: capitoli, piano di lavoro a tappe, fonti con citazioni pronte, incontri con il relatore e prove della discussione. La tesi la scrivi tu.</p></details><details><summary>C'è anche per iPhone?</summary><p>Per ora Laureando è disponibile solo per Android (dalla versione 7.0) su Google Play. Gli strumenti di questo sito invece funzionano su qualsiasi telefono e computer.</p></details>
+</div></section>
+
+<section><div class="contenitore">
+<div class="fascia"><div><h2>Pronto a portarti alla laurea?</h2><p>Gratis su Google Play · Android 7.0 o successivo · Italiano e inglese</p></div><a class="btn btn-play" href="https://play.google.com/store/apps/details?id=it.pietromeloni.laureando&amp;referrer=utm_source%3Dsito-vetrina%26utm_medium%3Dhome-basso" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .7.8 1.1 1.4.8l15.8-9.2c.6-.4.6-1.2 0-1.6L5.4 2c-.6-.3-1.4.1-1.4.8z"/></svg>Scarica gratis su Google Play</a></div>
+</div></section>
+
+</main>
+<footer class="piede"><div class="contenitore">
+<div>© 2026 Frighi Studio · <a href="./">Laureando</a> · <a href="https://frighi83.github.io/laureando/privacy.html">Privacy dell'app</a> · Questo sito non usa cookie</div>
+<div>Strumenti gratuiti: <a href="calcolo-voto-laurea/">voto di laurea</a> · <a href="media-ponderata/">media ponderata</a> · <a href="checklist-consegna-tesi/">checklist della tesi</a> · <a href="mailto:meloni.pietro1983@gmail.com">Scrivici</a></div>
+</div></footer>
+
+</body>
+</html>
