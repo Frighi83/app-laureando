@@ -57,6 +57,18 @@
 <p>Inserisci voti e CFU dei tuoi esami: trovi subito la media ponderata, la media aritmetica, la base di laurea in centodecimi e la media che ti serve negli esami che mancano.</p>
 
 <div class="calcolatore">
+<details class="incolla" id="boxIncolla" hidden>
+<summary>📋 Incolla i tuoi esami invece di scriverli uno a uno</summary>
+<p>Copia il tuo libretto dal sito dell'università (per esempio Esse3) o dal piano di studi in PDF, incollalo qui e premi «Leggi gli esami». Il testo resta sul tuo dispositivo: non viene inviato a nessuno.</p>
+<textarea id="testoIncolla" rows="6" placeholder="Esempio:
+Analisi matematica 1   9 CFU   28   14/02/2026
+Programmazione   12 CFU   30 e lode   03/07/2026
+Lingua inglese   3 CFU   Idoneo"></textarea>
+<div class="azioni-calcolo"><button class="btn btn-play btn-piccolo" id="leggiIncolla" type="button">Leggi gli esami</button></div>
+<p class="esito-incolla" id="esitoIncolla" aria-live="polite"></p>
+<div class="cta-incolla" id="ctaIncolla" hidden><p class="cta-titolo" id="ctaTitolo"></p><p>Qui restano solo in questo browser. Nell'app Laureando li tieni sempre con te: media e voto di laurea si aggiornano da soli a ogni esame, con i promemoria degli appelli e le copie di sicurezza.</p><a class="btn btn-play" href="https://play.google.com/store/apps/details?id=it.pietromeloni.laureando&amp;referrer=utm_source%3Dsito-vetrina%26utm_medium%3Dmedia-incolla-ok" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .7.8 1.1 1.4.8l15.8-9.2c.6-.4.6-1.2 0-1.6L5.4 2c-.6-.3-1.4.1-1.4.8z"/></svg>Scarica gratis l'app</a></div>
+<div class="nota-app" id="notaApp">💡 <strong>Questo è solo un piccolo assaggio.</strong> Nell'app Laureando l'importazione è molto più comoda: prende il piano di studi direttamente dal sito di 92 atenei italiani, anche da PDF e da screenshot, riconosce anno e data di ogni esame e tiene tutto salvato, con le copie di sicurezza. <a href="https://play.google.com/store/apps/details?id=it.pietromeloni.laureando&amp;referrer=utm_source%3Dsito-vetrina%26utm_medium%3Dmedia-incolla" rel="noopener">Scaricala gratis</a></div>
+</details>
 <table class="esami"><thead><tr><th>Esame <small style="font-weight:400">(facoltativo)</small></th><th style="width:90px">Voto</th><th style="width:80px">CFU</th><th style="width:52px">Lode</th><th style="width:36px"></th></tr></thead>
 <tbody id="righe"></tbody></table>
 <div class="azioni-calcolo"><button class="btn btn-chiaro btn-piccolo" id="aggiungi" type="button">+ Aggiungi esame</button><button class="btn btn-chiaro btn-piccolo" id="svuota" type="button" style="border-color:#5B5E7A;color:#5B5E7A">Svuota</button></div>
@@ -103,6 +115,7 @@
 <div>Strumenti gratuiti: <a href="../calcolo-voto-laurea/">voto di laurea</a> · <a href="../media-ponderata/">media ponderata</a> · <a href="../con-quanto-mi-laureo/">con quanto mi laureo</a> · <a href="../checklist-consegna-tesi/">checklist della tesi</a></div>
 <div>Guide: <a href="../cfu/">cosa sono i CFU</a> · <a href="../pagine-tesi/">quante pagine deve avere la tesi</a> · <a href="../tesi-compilativa-o-sperimentale/">tesi compilativa o sperimentale</a> · <a href="mailto:meloni.pietro1983@gmail.com">Scrivici</a></div>
 </div></footer>
+<script src="../importa.js"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id), corpo=$('righe'), CH='laureando_media_v1';
@@ -142,6 +155,21 @@ try{const im=JSON.parse(localStorage.getItem(CH+'_impost')||'null');if(im){$('va
 corpo.addEventListener('input',calcola); corpo.addEventListener('change',calcola);
 ['valLode','esclusi','cfuRestanti','obPartenza'].forEach(id=>$(id).addEventListener('input',calcola));
 $('aggiungi').onclick=()=>{riga().querySelector('input').focus();};
+if(window.LaureandoImporta){const box=$('boxIncolla');box.hidden=false;
+ $('leggiIncolla').onclick=()=>{
+  const l=LaureandoImporta.leggi($('testoIncolla').value||'');
+  const conVoto=l.filter(e=>e.voto!==null), ido=l.filter(e=>e.idoneita), mancano=l.filter(e=>!e.superato&&!e.idoneita&&e.voto===null);
+  if(!l.length){$('ctaIncolla').hidden=true;$('notaApp').hidden=false;$('esitoIncolla').textContent='Non ho trovato esami in questo testo. Prova a copiare la tabella del libretto con i CFU e i voti, oppure scrivili uno a uno qui sotto.';return;}
+  if(conVoto.length){corpo.innerHTML='';conVoto.forEach(e=>riga({n:e.nome,v:e.voto,c:e.cfu,l:e.lode}));}
+  const cfuMancanti=mancano.reduce((s,e)=>s+e.cfu,0);
+  if(cfuMancanti>0)$('cfuRestanti').value=cfuMancanti;
+  let t='Trovati '+l.length+(l.length===1?' esame':' esami')+': '+conVoto.length+' con voto (messi nella tabella)';
+  if(ido.length)t+=', '+ido.length+' con idoneità (danno i CFU ma non entrano nella media)';
+  if(mancano.length)t+=', '+mancano.length+' ancora da sostenere ('+cfuMancanti+' CFU, inseriti in «CFU degli esami che mancano»)';
+  t+='. Controlla che sia tutto giusto: puoi correggere ogni riga.';
+  $('esitoIncolla').textContent=t; calcola();
+  $('ctaTitolo').textContent='✅ '+l.length+(l.length===1?' esame letto!':' esami letti!'); $('ctaIncolla').hidden=false; $('notaApp').hidden=true;
+ };}
 $('svuota').onclick=()=>{corpo.innerHTML='';$('valLode').value='30';$('esclusi').value='0';riga();riga();riga();calcola();};
 calcola();
 })();
