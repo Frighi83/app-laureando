@@ -126,3 +126,9 @@ input:focus,select:focus{outline:none;border-color:var(--indaco)}
 .esami tr{display:grid;grid-template-columns:1fr 1fr auto auto;gap:8px;align-items:center;background:#FFF6EC;border-radius:16px;padding:10px;margin-bottom:10px}
 .esami td{padding:0}.esami td:first-child{grid-column:1/-1}.et-lode span{display:inline}}
 .lista-controllo{margin-bottom:28px}
+.tabella{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--ombra);margin:14px 0 18px;font-size:16px}
+.tabella th{background:var(--indaco);color:#fff;text-align:left;padding:10px 12px;font-weight:700}
+.tabella td{padding:10px 12px;border-top:1px solid var(--linea);vertical-align:top}
+.tabella tr:nth-child(even) td{background:#FFFBF6}
+.fonti li{margin:6px 0;word-break:break-word}
+@media(max-width:600px){.tabella{font-size:14px}.tabella th,.tabella td{padding:8px}}
