@@ -173,7 +173,11 @@ input:focus,select:focus{outline:none;border-color:var(--indaco)}
 @media(max-width:760px){.menu .lingua{display:none}}
 .nota-paese{font-size:14px;color:var(--grigio);margin:10px 0 0}
 .fascia .nota-paese,.cta-incolla .nota-paese{color:#DADBF7}
-.altre-app{flex-basis:100%}
-.altre-app a{white-space:nowrap;display:inline-flex;align-items:center;vertical-align:-5px}
-.altre-app img,.altre-app .ico-giochi{display:inline-block;width:20px;height:20px;border-radius:5px;margin-right:5px;flex:none}
-.altre-app .ico-giochi{color:var(--indaco)}
+.piede .altre{flex-basis:100%;border-top:1px solid var(--linea);padding-top:20px;margin-top:6px}
+.piede .altre b{display:block;color:var(--testo);font-family:Bricolage,Figtree,sans-serif;font-weight:700;font-size:17px;margin-bottom:8px}
+.piede .altre p{display:flex;flex-wrap:wrap;gap:6px 32px;margin:0}
+.piede .altre a{display:flex;align-items:center;gap:10px;min-height:48px}
+.piede .altre span{display:flex;flex:none}
+.piede .altre img{width:36px;height:36px;border-radius:9px;display:block}
+.piede .pila img+img{margin-left:-10px;box-shadow:0 0 0 2px var(--crema)}
+@media(max-width:700px){.piede .altre p{flex-direction:column}}
