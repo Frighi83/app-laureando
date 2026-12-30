@@ -78,7 +78,8 @@
 <script>
 (function(){
  var el=document.getElementById('visite'); if(!el||!window.fetch) return;
- fetch('https://laureando.goatcounter.com/counter/TOTAL.json').then(function(r){return r.ok?r.json():null}).then(function(d){
+ var g=new Date(Date.UTC(2000,0,1)+Math.floor(Date.now()/6e5)%9000*864e5).toISOString().slice(0,10);
+ fetch('https://laureando.goatcounter.com/counter/TOTAL.json?start='+g).then(function(r){return r.ok?r.json():null}).then(function(d){
   if(!d||!d.count) return;
   var n=parseInt(String(d.count).replace(/[^0-9]/g,''),10); if(!n) return;
   el.textContent=' · '+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(n===1?' visita':' visite');
