@@ -167,3 +167,9 @@ input:focus,select:focus{outline:none;border-color:var(--indaco)}
 .cta-incolla .cta-titolo{color:#fff!important;font:800 22px/1.2 Bricolage,sans-serif;margin-bottom:8px}
 .cta-incolla .btn-play{background:#fff;color:var(--indaco);box-shadow:none}
 .nota-app[hidden]{display:none}
+/* selettore lingua */
+.lingua{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:36px;padding:0 10px;border-radius:10px;border:2px solid var(--linea);background:#fff;font-weight:700;font-size:14px;color:var(--testo)!important;text-decoration:none;letter-spacing:.04em}
+.lingua:hover{border-color:var(--indaco);color:var(--indaco)!important}
+@media(max-width:760px){.menu .lingua{display:none}}
+.nota-paese{font-size:14px;color:var(--grigio);margin:10px 0 0}
+.fascia .nota-paese,.cta-incolla .nota-paese{color:#DADBF7}
